@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account – Recipe Collective</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f2f2f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      color: #1c1c1e;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5ea;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #1b4332, #40916c);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 12px rgba(45,106,79,0.3);
+      flex-shrink: 0;
+    }
+    .brand-icon i { color: white; font-size: 18px; }
+    .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+
+    main {
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 0 20px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1b4332, #40916c);
+      border-radius: 20px;
+      padding: 36px 32px;
+      color: white;
+      margin-bottom: 28px;
+    }
+    .hero-icon {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .hero-icon i { font-size: 22px; color: white; }
+    .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .hero p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1b4332;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 i { font-size: 14px; }
+
+    ol, ul { padding-left: 20px; }
+    li {
+      font-size: 14px;
+      color: #3a3a3c;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+    li:last-child { margin-bottom: 0; }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      background: #d8f3dc;
+      color: #1b4332;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .steps-list { list-style: none; padding-left: 0; }
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2f2f7;
+    }
+    .steps-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tag-deleted { background: #ffd6d6; color: #c0392b; }
+    .tag-kept    { background: #d8f3dc; color: #1b4332; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: #f2f2f7;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8e8e93;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .data-table th:first-child { border-radius: 8px 0 0 8px; }
+    .data-table th:last-child  { border-radius: 0 8px 8px 0; }
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f2f2f7;
+      color: #3a3a3c;
+      line-height: 1.5;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .email-link {
+      color: #40916c;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .email-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #8e8e93;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-icon"><i class="fa-solid fa-utensils"></i></div>
+    <span class="brand-name">Recipe Collective</span>
+  </header>
+
+  <main>
+
+    <div class="hero">
+      <div class="hero-icon"><i class="fa-solid fa-user-slash"></i></div>
+      <h1>Delete Your Account</h1>
+      <p>You can delete your Recipe Collective account and all associated data at any time. This page explains how to request deletion and what happens to your data.</p>
+    </div>
+
+    <!-- How to delete -->
+    <div class="card">
+      <h2><i class="fa-solid fa-mobile-screen"></i> How to Delete Your Account In-App</h2>
+      <ol class="steps-list">
+        <li><span class="step-num">1</span>Open the <strong>Recipe Collective</strong> app on your device.</li>
+        <li><span class="step-num">2</span>Tap the <strong>Account</strong> tab at the bottom of the screen.</li>
+        <li><span class="step-num">3</span>Tap <strong>Settings</strong>.</li>
+        <li><span class="step-num">4</span>Scroll down and tap <strong>Delete Account</strong>.</li>
+        <li><span class="step-num">5</span>Confirm the deletion when prompted. Your account and data will be permanently removed.</li>
+      </ol>
+    </div>
+
+    <!-- Email request -->
+    <div class="card">
+      <h2><i class="fa-solid fa-envelope"></i> Request Deletion by Email</h2>
+      <p style="font-size:14px; color:#3a3a3c; line-height:1.7;">
+        If you are unable to access the app, you can request account deletion by emailing us at:<br><br>
+        <a href="mailto:therecipecollective10@gmail.com" class="email-link">therecipecollective10@gmail.com</a><br><br>
+        Please include the email address associated with your account. We will process your request within <strong>7 days</strong>.
+      </p>
+    </div>
+
+    <!-- What gets deleted -->
+    <div class="card">
+      <h2><i class="fa-solid fa-trash"></i> What Data Is Deleted</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Your account (email, display name, username)</td>
+            <td><span class="tag tag-deleted">Permanently deleted</span></td>
+          </tr>
+          <tr>
+            <td>Recipes you shared to Discover</td>
+            <td><span class="tag tag-deleted">Permanently deleted</span></td>
+          </tr>
+          <tr>
+            <td>Ratings you submitted on other recipes</td>
+            <td><span class="tag tag-deleted">Permanently deleted</span></td>
+          </tr>
+          <tr>
+            <td>Recipes saved locally on your device</td>
+            <td><span class="tag tag-kept">Stored on device only</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px; color:#8e8e93; margin-top:14px; line-height:1.6;">
+        Locally stored recipes and photos are kept on your device and are not accessible to us. They will remain until you uninstall the app.
+      </p>
+    </div>
+
+    <footer>
+      &copy; 2026 Recipe Collective &nbsp;·&nbsp;
+      <a href="mailto:therecipecollective10@gmail.com" class="email-link">Contact Us</a>
+    </footer>
+
+  </main>
+
+</body>
+</html>
